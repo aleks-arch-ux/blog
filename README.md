@@ -61,7 +61,8 @@ HOW TO RUN
    Create a post
      Method: POST
      URL:    http://127.0.0.1:5000/upload
-     Data:   Body > raw > JSON, with title, content, category and tags:
+     Data:   Body > raw > JSON,
+      JSON body example including title, content, category and tags:
              {
                "title": "My First Blog Post",
                "content": "This is my first post.",
@@ -76,30 +77,20 @@ HOW TO RUN
 
    View one post
      Method: GET
-     URL:    http://127.0.0.1:5000/posts/1
+     URL:    http://127.0.0.1:5000/posts/<id>
      Data:   none
 
    Update a post
      Method: POST
-     URL:    http://127.0.0.1:5000/posts/update/1
+     URL:    http://127.0.0.1:5000/posts/update/<id>
      Data:   Body > raw > JSON, with all four fields and their new
              values (same format as Create a post)
 
    Delete a post
      Method: POST
-     URL:    http://127.0.0.1:5000/posts/delete/1
+     URL:    http://127.0.0.1:5000/posts/delete/<id>
      Data:   none
 
-5. Stop the API
+6. Stop the API
    - Click in the terminal and press Ctrl + C.
 
-ENDPOINTS
----------
-
-Create a post      POST  http://127.0.0.1:5000/upload
-View all posts     GET   http://127.0.0.1:5000/posts
-View one post      GET   http://127.0.0.1:5000/posts/1
-Update a post      POST  http://127.0.0.1:5000/posts/update/1
-Delete a post      POST  http://127.0.0.1:5000/posts/delete/1
-
-(1 is the post's ID: change it to the post you want.)
