@@ -42,8 +42,6 @@ HOW TO RUN
 2. Open a terminal in the project folder
    - In VS Code: File > Open Folder, choose the project folder,
      then Terminal > New Terminal.
-   - Or open PowerShell and go to the folder, for example:
-       cd C:\Users\<your-name>\Downloads\blog-api
 
 3. Start the API
    - In the terminal, run:
