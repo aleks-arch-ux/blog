@@ -69,23 +69,23 @@ HOW TO RUN
 
    View all posts
      Method: GET
-     URL:    http://127.0.0.1:5000/posts
+     URL:    "http://127.0.0.1:5000/posts"
      Data:   none
 
    View one post
      Method: GET
-     URL:    http://127.0.0.1:5000/posts/<id>
+     URL:    "http://127.0.0.1:5000/posts/<id>"
      Data:   none
 
    Update a post
      Method: POST
-     URL:    http://127.0.0.1:5000/posts/update/<id>
+     URL:    "http://127.0.0.1:5000/posts/update/<id>"
      Data:   Body > raw > JSON, with all four fields and their new
              values (same format as Create a post)
 
    Delete a post
      Method: POST
-     URL:    http://127.0.0.1:5000/posts/delete/<id>
+     URL:    "http://127.0.0.1:5000/posts/delete/<id>"
      Data:   none
 
 6. Stop the API
