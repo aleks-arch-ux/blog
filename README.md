@@ -61,9 +61,13 @@ HOW TO RUN
    - Click Send. The result and status code appear at the bottom.
 
    Create a post
+   
      Method: POST
+   
      URL:    http://127.0.0.1:5000/upload
+   
      Data:   Body > raw > JSON
+   
       JSON body example:
              {
                "title": "My First Blog Post",
@@ -73,27 +77,42 @@ HOW TO RUN
              }
 
    View all posts
+   
      Method: GET
+   
      URL:    http://127.0.0.1:5000/posts
+   
      Data:   none
 
    View one post
+   
      Method: GET
+   
      URL:    http://127.0.0.1:5000/posts/<id>
+     
      <id>:   the ID of the post, for example 1
+   
      Data:   none
 
    Update a post
+   
      Method: POST
+   
      URL:    http://127.0.0.1:5000/posts/update/<id>
+     
      <id>:   the ID of the post, for example 1
+   
      Data:   Body > raw > JSON, with all four fields and their new
              values (same format as Create a post)
 
    Delete a post
+   
      Method: POST
+   
      URL:    http://127.0.0.1:5000/posts/delete/<id>
+     
      <id>:   the ID of the post, for example 1
+   
      Data:   none
 
 6. Stop the API
