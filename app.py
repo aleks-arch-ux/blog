@@ -4,8 +4,6 @@ from pymongo import MongoClient
 
 from datetime import datetime
 
-current_time = datetime.now()
-
 app = Flask(__name__)
 
 client = MongoClient("mongodb://localhost:27017")
@@ -17,6 +15,7 @@ post = db["Post"]
 @app.route("/upload", methods=["POST"])
 def upload():
     body = request.get_json()
+    current_time = datetime.now()
     data = {
     "title": body.get("title"),
     "content": body.get("content"),
@@ -37,10 +36,47 @@ def upload():
 @app.route("/posts", methods=["GET"])
 def get_posts():
     all_posts = list(post.find())
-    return all_posts
+    if all_posts is None:
+         return {"error": "No posts yet"}, 404
+    return all_posts, 200
 
+@app.route("/posts/<int:id>", methods=["GET"])
+def get_post(id):
+    one_post = post.find_one({"_id":id})
+    if one_post is None:
+     return {"error": "Post not found"}, 404
+    return one_post, 200
 
+@app.route("/posts/update/<int:id>", methods=["POST"])
+def update_post(id):
+    body = request.get_json()
+    current_time = datetime.now()
 
+    result = post.update_one(
+        {"_id": id},
+        {"$set": {
+            "title": body.get("title"),
+            "content": body.get("content"),
+            "category": body.get("category"),
+            "tags": body.get("tags"),
+            "updatedAt": current_time,
+        }}
+    )
+
+    if result.matched_count == 0:
+        return {"error": "Post not found"}, 404
+
+    return post.find_one({"_id": id}), 200
+
+@app.route("/posts/delete/<int:id>", methods=["POST"])
+def delete_post(id):
+
+    result = post.delete_one({"_id":id})
+
+    if result.deleted_count == 0:
+        return {"error": "Post not found"}, 404
+
+    return f"Post {id} deleted", 204
 
 if __name__ == "__main__":
     app.run(debug=True)
