@@ -48,21 +48,19 @@ HOW TO RUN
 3. Start the API
    - In the terminal, run:
        python app.py
-   - When it works, you will see a line like:
-       Running on http://127.0.0.1:5000
+   - When it works, you will see a "Running on" line with the
+     address 127.0.0.1:5000
    - Keep this terminal open. Closing it stops the API.
 
 4. Send requests with Postman
    - Open Postman and click New > HTTP Request.
-   - Set the method and URL for what you want to do (in the links below, 1 is the
-     post's ID: change it to the post you want).
+   - Set the method and URL for what you want to do.
    - Click Send. The result and status code appear at the bottom.
 
    Create a post
      Method: POST
      URL:    http://127.0.0.1:5000/upload
-     Data:   Body > raw > JSON,
-      JSON body example including title, content, category and tags:
+     Data:   Body > raw > JSON, with title, content, category and tags:
              {
                "title": "My First Blog Post",
                "content": "This is my first post.",
@@ -78,19 +76,30 @@ HOW TO RUN
    View one post
      Method: GET
      URL:    http://127.0.0.1:5000/posts/<id>
+     <id>:   the ID of the post, for example 1
      Data:   none
 
    Update a post
      Method: POST
      URL:    http://127.0.0.1:5000/posts/update/<id>
+     <id>:   the ID of the post, for example 1
      Data:   Body > raw > JSON, with all four fields and their new
              values (same format as Create a post)
 
    Delete a post
      Method: POST
      URL:    http://127.0.0.1:5000/posts/delete/<id>
+     <id>:   the ID of the post, for example 1
      Data:   none
 
-6. Stop the API
+5. Stop the API
    - Click in the terminal and press Ctrl + C.
 
+ENDPOINTS
+---------
+
+Create a post      POST  http://127.0.0.1:5000/upload
+View all posts     GET   http://127.0.0.1:5000/posts
+View one post      GET   http://127.0.0.1:5000/posts/<id>     (<id> = post ID)
+Update a post      POST  http://127.0.0.1:5000/posts/update/<id>     (<id> = post ID)
+Delete a post      POST  http://127.0.0.1:5000/posts/delete/<id>     (<id> = post ID)
