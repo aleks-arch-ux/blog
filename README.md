@@ -27,8 +27,9 @@ REQUIRED CONFIGURATION
 
 4. Database
    
-   Database name:Blog
-   Collection name:Post
+   Database name: Blog
+   
+   Collection name: Post
    
    You don't need to create these. MongoDB creates them when the first post is saved.
 
@@ -62,7 +63,8 @@ HOW TO RUN
    Create a post
      Method: POST
      URL:    http://127.0.0.1:5000/upload
-     Data:   Body > raw > JSON, with title, content, category and tags:
+     Data:   Body > raw > JSON
+      JSON body example:
              {
                "title": "My First Blog Post",
                "content": "This is my first post.",
@@ -94,7 +96,7 @@ HOW TO RUN
      <id>:   the ID of the post, for example 1
      Data:   none
 
-5. Stop the API
+6. Stop the API
    - Click in the terminal and press Ctrl + C.
 
 ENDPOINTS
