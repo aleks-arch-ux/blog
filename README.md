@@ -59,7 +59,8 @@ HOW TO RUN
    Create a post
      Method: POST
      URL:    http://127.0.0.1:5000/upload
-     Data:   Body > raw > JSON, with title, content, category and tags:
+     Data:   Body > raw > JSON
+      JSON data example including: title, content, category and tags:
              {
                "title": "My First Blog Post",
                "content": "This is my first post.",
@@ -88,5 +89,5 @@ HOW TO RUN
      URL:    http://127.0.0.1:5000/posts/delete/<id>
      Data:   none
 
-5. Stop the API
+6. Stop the API
    - Click in the terminal and press Ctrl + C.
