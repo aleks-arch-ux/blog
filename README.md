@@ -106,8 +106,8 @@ Create a post      POST  http://127.0.0.1:5000/upload
 
 View all posts     GET   http://127.0.0.1:5000/posts
 
-View one post      GET   http://127.0.0.1:5000/posts/<id>     (<id> = post ID)
+View one post      GET   http://127.0.0.1:5000/posts/<id> = post ID
 
-Update a post      POST  http://127.0.0.1:5000/posts/update/<id>     (<id> = post ID)
+Update a post      POST  http://127.0.0.1:5000/posts/update/<id> = post ID
 
-Delete a post      POST  http://127.0.0.1:5000/posts/delete/<id>     (<id> = post ID)
+Delete a post      POST  http://127.0.0.1:5000/posts/delete/<id> = post ID
