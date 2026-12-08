@@ -7,17 +7,16 @@ A simple REST API for blog posts, built with Flask and MongoDB.
 REQUIRED CONFIGURATION
 ----------------------
 
-1. Python 3.12 or newer
+   Python 3.12 or newer
    Download: https://www.python.org/downloads/
 
-2. Flask and PyMongo
+   Flask and PyMongo
    Install with:
        pip install flask pymongo
 
-3. MongoDB Community Server
+   MongoDB Community Server
    Download: https://www.mongodb.com/try/download/community
-   (On Windows, install it as a service so it starts automatically.)
-
+   
    Connection link:
    Use the connection link your MongoDB gives you. You can see it in
    MongoDB Compass when you connect. A default local install uses:
@@ -25,7 +24,7 @@ REQUIRED CONFIGURATION
    If yours is different, put it in app.py on this line:
        client = MongoClient("your-connection-link")
 
-4. Database
+   Database
    Database name:    Blog
    Collection name:  Post
    You don't need to create these. MongoDB creates them when the first post is saved.
