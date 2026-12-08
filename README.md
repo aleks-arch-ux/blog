@@ -26,8 +26,10 @@ REQUIRED CONFIGURATION
        client = MongoClient("your-connection-link")
 
 4. Database
-   Database name:    Blog
-   Collection name:  Post
+   
+   Database name:Blog
+   Collection name:Post
+   
    You don't need to create these. MongoDB creates them when the first post is saved.
 
 
