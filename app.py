@@ -12,7 +12,7 @@ db = client["Blog"]
 
 post = db["Post"]
 
-@app.route("/posts", methods=["POST"])
+@app.route("/upload", methods=["POST"])
 def upload():
     body = request.get_json()
     current_time = datetime.now()
@@ -63,7 +63,7 @@ def get_post(id):
      return {"error": "Post not found"}, 404
     return one_post, 200
 
-@app.route("/posts/<int:id>", methods=["PUT"])
+@app.route("/posts/update/<int:id>", methods=["PUT"])
 def update_post(id):
     body = request.get_json()
     current_time = datetime.now()
@@ -84,7 +84,7 @@ def update_post(id):
 
     return post.find_one({"_id": id}), 200
 
-@app.route("/posts/<int:id>", methods=["DELETE"])
+@app.route("/posts/delete/<int:id>", methods=["DELETE"])
 def delete_post(id):
 
     result = post.delete_one({"_id":id})
