@@ -25,7 +25,12 @@ REQUIRED CONFIGURATION
    If yours is different, put it in app.py on this line:
        client = MongoClient("your-connection-link")
 
-4. Send requests with Postman
+4. Start the API
+   Open a terminal in the folder with app.py and run:
+       python app.py
+   Leave it running while you use Postman.
+
+5. Send requests with Postman
    - Open Postman and click New > HTTP Request.
    - Set the method and URL for what you want to do.
    - Click Send. The result and status code appear at the bottom.
@@ -89,5 +94,18 @@ REQUIRED CONFIGURATION
      URL: http://127.0.0.1:5000/posts/delete/\<id\>
 
      Data: none
+
+   ---
+
+   - Search posts
+
+     Method: GET
+
+     URL: http://127.0.0.1:5000/posts?search=technology
+
+     Data: none
+
+     Replace technology with the word you want to find.
+     It looks in the title, content and category.
 
    ---
