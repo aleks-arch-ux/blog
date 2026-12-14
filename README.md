@@ -73,7 +73,7 @@ REQUIRED CONFIGURATION
 
    - Update a post
 
-     Method: POST
+     Method: PUT
 
      URL: http://127.0.0.1:5000/posts/update/\<id\>
 
@@ -84,7 +84,7 @@ REQUIRED CONFIGURATION
 
    - Delete a post
 
-     Method: POST
+     Method: DELETE
 
      URL: http://127.0.0.1:5000/posts/delete/\<id\>
 
