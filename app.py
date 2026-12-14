@@ -4,6 +4,8 @@ from pymongo import MongoClient
 
 from datetime import datetime
 
+import re
+
 app = Flask(__name__)
 
 client = MongoClient("mongodb://localhost:27017")
@@ -33,12 +35,28 @@ def upload():
 
     return data, 201
 
+
 @app.route("/posts", methods=["GET"])
 def get_posts():
-    all_posts = list(post.find())
-    if all_posts is None:
-         return {"error": "No posts yet"}, 404
-    return all_posts, 200
+    search = request.args.get("search")
+    
+    if search:
+        match = {"$regex": re.escape(search), "$options": "i"}
+        searched_posts = list(post.find({"$or": [
+            {"title": match},
+            {"content": match},
+            {"category": match},
+        ]}))
+        if searched_posts:
+            return searched_posts, 200
+        else:
+            return {"error": "No posts yet"}, 404
+    else:
+        all_posts = list(post.find())
+        if all_posts:
+            return all_posts, 200
+        else:
+            return {"error": "No posts yet"}, 404
 
 @app.route("/posts/<int:id>", methods=["GET"])
 def get_post(id):
