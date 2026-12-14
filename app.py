@@ -4,8 +4,6 @@ from pymongo import MongoClient
 
 from datetime import datetime
 
-import re
-
 app = Flask(__name__)
 
 client = MongoClient("mongodb://localhost:27017")
@@ -41,7 +39,7 @@ def get_posts():
     search = request.args.get("search")
     
     if search:
-        match = {"$regex": re.escape(search), "$options": "i"}
+        match = {"$regex": search, "$options": "i"}
         searched_posts = list(post.find({"$or": [
             {"title": match},
             {"content": match},
